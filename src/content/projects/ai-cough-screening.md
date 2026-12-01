@@ -2,30 +2,41 @@
 title: "CoughSense: AI Cough & Respiratory Screening"
 student_names: "Nikhil Vincent"
 grade: 11
-year: 2025
+year: 2026
 category: "Healthcare ML"
-tags: ["audio", "deep-learning", "yamnet", "wav2vec", "react-native"]
-summary: "A phone app and deep learning model that screens cough recordings for respiratory disease. 88.6% balanced accuracy on 2,046 PCR-labeled patients, tested with consenting patients at a community clinic."
+tags: ["audio", "whisper", "deep-learning", "react-native", "ieee-healthcom"]
+summary: "A phone app and deep learning model that screens cough recordings for respiratory disease. 82.3% balanced accuracy across five classes on 18,301 recordings. Sole-author paper accepted at IEEE HealthCom 2026."
 hero_image: "/images/viceversa-landing.jpeg"
 gallery:
   - "/images/viceversa-landing.jpeg"
   - "/images/resume/ai-cough-1.png"
   - "/images/resume/ai-cough-2.png"
 links:
+  - label: "Paper (arXiv:2606.02998)"
+    url: "https://arxiv.org/abs/2606.02998"
   - label: "CoughSense GitHub"
     url: "https://github.com/nikhilvincentv/Cough-Mobile-App"
   - label: "Demo Video"
     url: "https://www.youtube.com/watch?v=FJy52pClssQ"
+videos:
+  - title: "CoughAI: Congressional App Challenge 2025 (WA-01)"
+    id: "FJy52pClssQ"
+    note: "Ameer, Isa and Nikhil. Posted by co-founder Ameer Mohammad."
 featured: true
+order: 2
 ---
-CoughSense lets someone cough into a phone and get a screening estimate for respiratory disease in about a second. A React Native app guides the recording, a backend sends the audio to a PyTorch model, and the app shows a probability with a confidence band. It is a screening tool, not a diagnosis.
+CoughSense lets someone cough into a phone and get a screening estimate for respiratory disease. A React Native app guides the recording, a backend sends the audio to a PyTorch model, and the app shows the result. It is a screening tool, not a diagnosis.
 
-**Headline result:** the V4 model reaches **88.6% balanced accuracy** (AUC 0.908) on **2,046 PCR-labeled patients** from the Coswara dataset, using 5-fold cross-validation. It has 2.74M parameters and runs in about 128 ms on a CPU.
+**Headline result:** a fine-tuned OpenAI Whisper encoder sorts coughs into **five classes** (COVID-19, bronchitis, pneumonia, asthma, healthy) with **82.3% balanced accuracy** on **18,301 recordings from four public datasets**. Balanced accuracy counts each class equally, so the rare classes matter as much as the common ones.
+
+**Papers:** sole-author paper **accepted at IEEE HealthCom 2026**. Preprint on [arXiv (2606.02998)](https://arxiv.org/abs/2606.02998). A journal version is under review at JMIR mHealth and uHealth.
+
+**The mistake that shaped it:** my first model scored 88.6% on its original dataset. On a second dataset it missed almost every sick patient. A simple test showed a basic model could guess which dataset a recording came from, so my model was picking up how the recordings were made instead of signs of illness. I rebuilt it around the Whisper encoder and retrained it on four datasets. The older V4 numbers are kept below for the record.
 
 Click any section below for the full details.
 
 <details>
-<summary>Model results (V4)</summary>
+<summary>Earlier prototype (V4) results</summary>
 
 | Metric | Score |
 |---|---|
@@ -36,12 +47,12 @@ Click any section below for the full details.
 | Model size | 2.74M parameters |
 | CPU inference | ~128 ms |
 
-Benchmarked on 2,046 Coswara patients: 1,389 healthy and 657 PCR-confirmed COVID-19, in 5-fold cross-validation. The model went through 10 training iterations to get here.
+Benchmarked on 2,046 Coswara patients: 1,389 healthy and 657 PCR-confirmed COVID-19, in 5-fold cross-validation. This was the earlier prototype. Its score came from one dataset and did not hold up on a second one, which is why the current model was rebuilt and retrained on four datasets.
 
 </details>
 
 <details>
-<summary>How the model works</summary>
+<summary>How the earlier V4 model worked</summary>
 
 CoughSense uses a **dual-branch CNN + Transformer** design:
 
@@ -58,7 +69,7 @@ Two training tricks target the hardest problem in cough AI, which is that models
 </details>
 
 <details>
-<summary>Data</summary>
+<summary>Data used by the earlier V4 model</summary>
 
 | Dataset | Source | Healthy | COVID-19 | Bronchitis |
 |---|---|---|---|---|
@@ -94,7 +105,7 @@ The clinic showed me things a dataset can't: phones held at different distances,
 ```
 Mobile app (React Native / Expo)
   └─► API (Express.js, HTTPS + JWT)
-        ├─► ML service (Flask + PyTorch, CoughSense V4)
+        ├─► ML service (Flask + PyTorch)
         ├─► Clerk (sign-in)
         └─► Upstash Redis (rate limit: 20 requests/min)
 ```

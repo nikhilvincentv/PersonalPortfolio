@@ -24,7 +24,7 @@ const links = [
   ...markdownLinks(project.body)
 ];
 ---
-<BaseLayout title={`${project.data.title} — Nikhil Vincent`} description={project.data.summary}>
+<BaseLayout title={`${project.data.title} | Nikhil Vincent`} description={project.data.summary}>
   <section class="section project-hero">
     <div class="container project-hero-grid">
       <div class="project-hero-copy">
@@ -55,6 +55,7 @@ const links = [
     </div>
   </section>
 
+
   <section class="section">
     <div class="container prose">
       <Content />
@@ -63,6 +64,33 @@ const links = [
       <LinkPreviews links={links} heading="Links for this project" />
     </div>
   </section>
+
+  {project.data.videos.length > 0 && (
+    <section class="section video-section">
+      <div class="container">
+        <h2 class="display section-title">Videos</h2>
+        <div class="video-grid">
+          {project.data.videos.map((video) => (
+            <figure class="video-card">
+              <div class="video-frame">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                  title={video.title}
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <figcaption>
+                <strong>{video.title}</strong>
+                {video.note && <span class="subtle"> {video.note}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   {project.data.gallery.length > 0 && (
     <section class="section">
@@ -83,3 +111,12 @@ const links = [
     </section>
   )}
 </BaseLayout>
+
+<style>
+  .video-section { padding-top: 0; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 520px)); gap: 1.5rem; }
+  .video-card { margin: 0; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #111; }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-card figcaption { margin-top: 0.6rem; font-size: 0.95rem; line-height: 1.4; }
+</style>

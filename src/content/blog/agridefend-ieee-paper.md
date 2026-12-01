@@ -1,11 +1,13 @@
 ---
-title: "Turning a Duct-Taped Box Into an IEEE Paper"
+title: "Turning a Duct-Taped Box Into a Research Paper"
 description: "The AgriDefend prototype is held together with gaffer tape. The paper about it has to survive peer review. Writing the second taught me what the first was actually doing."
 pubDate: 2026-08-03
 heroImage: "/images/blog/agridefend-prototype.jpg"
 tags: ["research", "writing", "agridefend", "edge-ai"]
 draft: false
 ---
+*Update, November 2026: the paper is now a preprint on [arXiv (2610.34861)](https://arxiv.org/abs/2610.34861).*
+
 That photo is the real AgriDefend prototype. Black 3D-printed case, four legs that push into the soil, a window on top for the camera, and two strips of tape holding the lid on. It has spent weeks in the dirt, and it works.
 
 This month I've been turning it into a paper for **IEEE ICCE 2027**, the International Conference on Consumer Electronics. The submission deadline is August 15. The limit is six pages.

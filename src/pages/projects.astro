@@ -9,7 +9,7 @@ const projects = await getCollection("projects");
 const sorted = projects.sort((a, b) => b.data.year - a.data.year);
 const categories = Array.from(new Set(sorted.map((p) => p.data.category)));
 ---
-<BaseLayout title="Projects — Nikhil Vincent">
+<BaseLayout title="Projects | Nikhil Vincent">
   <section class="section">
     <div class="container">
       <SectionTitle
@@ -33,7 +33,11 @@ const categories = Array.from(new Set(sorted.map((p) => p.data.category)));
             an ADS1115 + MAX485 hardware bridge enabling Raspberry Pi to communicate with RS-485 Modbus
             soil sensors, plus multimodal late fusion combining CNN visual analysis with Random Forest soil telemetry.
           </p>
-          <p class="award-callout">87% diagnostic accuracy · 4-day early warning window before visible wilting</p>
+          <p class="award-callout">87% diagnostic accuracy · 4-day early warning window before visible wilting · 1st Place, WSSEF 2026</p>
+          <div class="project-links">
+            <a class="text-link" href="https://arxiv.org/abs/2610.34861" target="_blank" rel="noreferrer">Read the paper (arXiv:2610.34861)</a>
+            <a class="text-link" href="/projects/agrisafe-edge-ml">Full project page</a>
+          </div>
         </div>
         <div class="patent-image">
           <img src={withBase("/images/agridefend-hardware.png")} alt="AgriDefend prototype hardware bridge enclosure" />

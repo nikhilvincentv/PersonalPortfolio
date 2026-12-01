@@ -22,7 +22,17 @@ const projects = defineCollection({
       )
       .default([]),
     awards: z.string().optional(),
-    featured: z.boolean().default(false)
+    featured: z.boolean().default(false),
+    order: z.number().optional(),
+    videos: z
+      .array(
+        z.object({
+          title: z.string(),
+          id: z.string(),
+          note: z.string().optional()
+        })
+      )
+      .default([])
   })
 });
 

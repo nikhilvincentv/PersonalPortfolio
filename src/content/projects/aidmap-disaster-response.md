@@ -15,6 +15,7 @@ links:
   - label: "Devpost"
     url: "https://devpost.com/software/aidmap-3rovk8"
 featured: true
+order: 3
 ---
 AidMap connects aid requests to supply coordinators during emergencies. The system offers a public-facing map of requests and a responder dashboard for routing, inventory, and delivery status.
 

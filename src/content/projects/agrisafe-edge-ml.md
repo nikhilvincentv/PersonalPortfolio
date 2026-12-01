@@ -5,7 +5,7 @@ grade: 11
 year: 2026
 category: "Food Security"
 tags: ["edge-ml", "sensors", "agriculture", "tflite", "random-forest"]
-summary: "A $205 offline device that reads both the soil and the leaves to warn farmers about crop stress about 4 days before plants visibly wilt. Field-tested on working farms. Provisional patent filed May 2, 2026."
+summary: "A $205 offline device that reads both the soil and the leaves to warn farmers about crop stress about 4 days before plants visibly wilt. Running on 4 farms. Provisional patent filed May 2, 2026. 1st Place, WSSEF 2026."
 hero_image: "/images/agridefend-hardware.png"
 gallery:
   - "/images/agridefend-hardware.png"
@@ -18,7 +18,17 @@ links:
     url: "https://github.com/nikhilvincentv/crop-stress-detection"
   - label: "AgriSafe App GitHub"
     url: "https://github.com/Quantum535/AgriSafe-App"
+  - label: "Paper (arXiv:2610.34861)"
+    url: "https://arxiv.org/abs/2610.34861"
+videos:
+  - title: "AgriDefend: Congressional App Challenge 2026"
+    id: "ePsAlE5HaHo"
+    note: "Nikhil and George, WA-01 submission."
+  - title: "AgriDefend project video, Genius Olympiad 2026"
+    id: "TbRQRGMZ8qo"
+    note: "Bronze Medal, AI category."
 featured: true
+order: 1
 ---
 AgriDefend is a small device that sits in a field and watches for crop stress before you can see it. A camera reads the leaves, a soil probe reads what's happening at the roots, and an AI model on a Raspberry Pi combines the two. Everything runs on the device. No cloud, no cell signal, no subscription.
 
@@ -26,12 +36,16 @@ AgriDefend is a small device that sits in a field and watches for crop stress be
 
 **Patent:** *AgriDefend: Hardware Bridge + Multimodal Edge AI for Early Crop Stress Detection*, provisional application **64/055,521**, filed **May 2, 2026**.
 
+**Paper:** [arXiv:2610.34861](https://arxiv.org/abs/2610.34861). **Recognition:** 1st Place at the Washington State Science and Engineering Fair (WSSEF 2026) and a Bronze Medal at the Genius Olympiad (AI category).
+
+**Latest version:** the newest unit runs YOLOv8 on a Raspberry Pi 5, with soil, CO₂ and air sensors on a custom circuit board, and sends results over a long-range LoRa radio to a receiving node. Running the model on the device means less data has to go over the radio.
+
 Click any section below for the full details.
 
 <details>
 <summary>Field testing on real farms</summary>
 
-AgriDefend has been deployed outdoors on working farms, including **21 Acres Farm** and **Hawthorn Farms**, alongside the controlled greenhouse trial. The field units taught us things a lab never would:
+AgriDefend runs on **4 farms**, including **21 Acres Farm** and **Hawthorn Farms** in Washington, alongside the controlled greenhouse trial. The field units taught us things a lab never would:
 
 - **Enclosure:** morning dew condensed inside a sealed case from day-night temperature swings. We re-sealed it and added a vent with a hydrophobic membrane so pressure could equalize without letting water in.
 - **Power:** on cold mornings the solar and battery setup sagged below what the datasheet suggested. A low-voltage cutoff now skips a reading instead of logging bad data, and sampling leans on midday hours.
@@ -108,9 +122,9 @@ The Pi runs its own Wi-Fi hotspot. A farmer's phone connects straight to the dev
 <details>
 <summary>Papers and recognition</summary>
 
-- Paper prepared for **IEEE ICCE 2027** (International Conference on Consumer Electronics). [How the paper came together](/blog/agridefend-ieee-paper).
-- Version prepared for the **Climate Change AI workshop at NeurIPS 2026**
+- Preprint on [arXiv (2610.34861)](https://arxiv.org/abs/2610.34861). [How the paper came together](/blog/agridefend-ieee-paper).
 - Provisional patent **64/055,521**
+- 1st Place, WSSEF 2026. Bronze Medal, Genius Olympiad 2026 (AI category)
 
 **Next steps:** more open-field sites, more crop species, and direct plant measurements like leaf water potential.
 

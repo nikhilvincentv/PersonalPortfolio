@@ -1670,3 +1670,11 @@ li { margin-bottom: 0.4rem; }
 /* Bigger link buttons and inline links */
 .text-link { font-size: 1rem; padding: 0.6rem 1.1rem; }
 .prose a { font-size: 1.04em; }
+
+.proof-links {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
